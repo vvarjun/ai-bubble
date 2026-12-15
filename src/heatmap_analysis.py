@@ -1,10 +1,12 @@
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
-from pathlib import Path
+from paths import DAILY_RETURNS, CORRELATION_MATRIX, save_figure
 
-INPUT_PATH = Path("data/processed/daily_returns.csv")
-OUTPUT_PATH = Path("data/processed/correlation_matrix.csv")
+INPUT_PATH = DAILY_RETURNS
+OUTPUT_PATH = CORRELATION_MATRIX
 
 
 def generate_correlation_heatmap():
@@ -14,7 +16,7 @@ def generate_correlation_heatmap():
 
     correlation_matrix.to_csv(OUTPUT_PATH)
 
-    plt.figure(figsize=(12, 8))
+    fig = plt.figure(figsize=(12, 8))
 
     sns.heatmap(
         correlation_matrix,
@@ -26,7 +28,7 @@ def generate_correlation_heatmap():
     plt.title("AI Stock Correlation Heatmap")
     plt.tight_layout()
 
-    plt.show()
+    save_figure(fig, "correlation_heatmap")
 
     print("\nCorrelation Matrix:\n")
     print(correlation_matrix)

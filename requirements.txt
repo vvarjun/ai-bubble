@@ -4,6 +4,6 @@ yfinance
 plotly
 streamlit
 scikit-learn
-vaderSentiment
+joblib
 matplotlib
 seaborn

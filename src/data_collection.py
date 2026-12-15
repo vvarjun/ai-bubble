@@ -1,6 +1,6 @@
 import yfinance as yf
 import pandas as pd
-from pathlib import Path
+from paths import STOCK_PRICES
 import time
 
 TICKERS = [
@@ -9,7 +9,7 @@ TICKERS = [
 ]
 
 START_DATE = "2020-01-01"
-OUTPUT_PATH = Path("data/raw/stock_prices.csv")
+OUTPUT_PATH = STOCK_PRICES
 
 
 def download_single_ticker(ticker):

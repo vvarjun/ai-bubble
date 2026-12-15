@@ -1,0 +1,40 @@
+{
+  "target": "SMH max drawdown <= -10% within 20 trading days",
+  "validation": "walk-forward, min_train=504, step=63, purge=20",
+  "n_oos_predictions": 1024,
+  "oos_period": [
+    "2022-10-17",
+    "2026-11-13"
+  ],
+  "oos_event_rate": 0.1611328125,
+  "best_model": "logistic",
+  "latest_date": "2026-12-14",
+  "latest_probability": {
+    "baseline": 0.19306282722513088,
+    "logistic": 0.9273593337183154,
+    "gradient_boosting": 0.039342258786552765
+  },
+  "metrics": {
+    "baseline": {
+      "roc_auc": 0.24454792394256886,
+      "pr_auc": 0.11673919590256444,
+      "brier": 0.142130152943661,
+      "brier_skill_vs_baseline": 0.0,
+      "event_rate_in_top_20pct": 0.031746031746031744
+    },
+    "logistic": {
+      "roc_auc": 0.5782199174515822,
+      "pr_auc": 0.21237220736334778,
+      "brier": 0.17041942106120092,
+      "brier_skill_vs_baseline": -0.19903776596056666,
+      "event_rate_in_top_20pct": 0.2
+    },
+    "gradient_boosting": {
+      "roc_auc": 0.6089180512929057,
+      "pr_auc": 0.20150453057672257,
+      "brier": 0.17130893789432014,
+      "brier_skill_vs_baseline": -0.2052962326876926,
+      "event_rate_in_top_20pct": 0.15609756097560976
+    }
+  }
+}

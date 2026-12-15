@@ -1,8 +1,11 @@
 import pandas as pd
-from pathlib import Path
+from paths import DAILY_RETURNS, BUBBLE_SCORES
 
-INPUT_PATH = Path("data/processed/daily_returns.csv")
-OUTPUT_PATH = Path("data/processed/bubble_scores.csv")
+INPUT_PATH = DAILY_RETURNS
+OUTPUT_PATH = BUBBLE_SCORES
+
+# Observations a component needs before it gets a percentile score.
+MIN_HISTORY = 60
 
 
 def calculate_bubble_score():
@@ -14,11 +17,16 @@ def calculate_bubble_score():
     nvda_momentum = returns["NVDA"].rolling(5).mean()
     ai_etf_momentum = returns[["SMH", "SOXX"]].mean(axis=1).rolling(5).mean()
 
+    # Each component is ranked only against its own history up to that day
+    # (expanding percentile), so a day's score never uses future data.
+    def point_in_time_pct(series):
+        return series.expanding(min_periods=MIN_HISTORY).rank(pct=True)
+
     score = (
-                    rolling_corr_nvda_amd.rank(pct=True)
-                    + rolling_corr_smh_soxx.rank(pct=True)
-                    + nvda_momentum.rank(pct=True)
-                    + ai_etf_momentum.rank(pct=True)
+                    point_in_time_pct(rolling_corr_nvda_amd)
+                    + point_in_time_pct(rolling_corr_smh_soxx)
+                    + point_in_time_pct(nvda_momentum)
+                    + point_in_time_pct(ai_etf_momentum)
             ) / 4 * 100
 
     bubble_df = pd.DataFrame({
