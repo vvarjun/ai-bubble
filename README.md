@@ -92,27 +92,63 @@ The goal is not to predict stock prices, but to identify whether AI-linked asset
 
 ---
 
+# Machine Learning
+
+## Stress-event classifier (`src/drawdown_model.py`)
+- **Target:** SMH falls at least 10% below today's close within the next 20 trading days
+- **Features (`src/features.py`):** 18 point-in-time signals — rolling correlations, average semiconductor correlation, PCA absorption ratio, momentum, distance from moving averages, volatility and beta
+- **Models:** logistic regression and gradient boosting, compared against a base-rate baseline
+- **Validation:** walk-forward (expanding window, quarterly retraining, 20-day purge so no label leaks into a test period)
+- **Metrics:** ROC AUC, PR AUC, Brier score and Brier skill vs the base rate
+
+## Market regimes (`src/regime_model.py`)
+- Gaussian mixture on synchronization, volatility and momentum features
+- Labels each day as a regime (e.g. calm/dispersed, synchronized selloff); descriptive, fitted in-sample
+
+See `HANDOVER.md` for results and limitations.
+
+---
+
+# Running
+
+```bash
+pip install -r requirements.txt
+python run_pipeline.py            # download prices, run analysis and ML
+python run_pipeline.py --skip-download   # reuse data/raw/stock_prices.csv
+streamlit run dashboard/app.py
+```
+
+---
+
 # Project Structure
 
 ```text
-ai-bubble-contagion-dashboard/
+ai-bubble/
+│
+├── run_pipeline.py          # runs every step in order
+├── HANDOVER.md              # current state, results, next steps
 │
 ├── data/
-│   ├── raw/
-│   └── processed/
+│   ├── raw/                 # downloaded prices (gitignored)
+│   └── processed/           # returns, scores, ML features/predictions/metrics, regimes
 │
 ├── src/
+│   ├── paths.py             # project-root-relative paths
 │   ├── data_collection.py
 │   ├── correlation_engine.py
 │   ├── heatmap_analysis.py
 │   ├── rolling_correlation.py
 │   ├── event_analysis.py
-│   └── bubble_score.py
+│   ├── bubble_score.py
+│   ├── features.py          # ML feature engineering + target
+│   ├── drawdown_model.py    # walk-forward stress-event classifier
+│   └── regime_model.py      # Gaussian-mixture market regimes
 │
 ├── dashboard/
 │   └── app.py
 │
+├── figures/                 # saved plots (gitignored)
+├── models/                  # trained models (gitignored)
 ├── requirements.txt
-├── README.md
 └── .gitignore
-
+```

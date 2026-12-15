@@ -1,8 +1,8 @@
 import pandas as pd
-from pathlib import Path
+from paths import STOCK_PRICES, DAILY_RETURNS
 
-INPUT_PATH = Path("data/raw/stock_prices.csv")
-OUTPUT_PATH = Path("data/processed/daily_returns.csv")
+INPUT_PATH = STOCK_PRICES
+OUTPUT_PATH = DAILY_RETURNS
 
 
 def calculate_returns():

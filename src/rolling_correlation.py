@@ -1,8 +1,10 @@
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from pathlib import Path
+from paths import DAILY_RETURNS, save_figure
 
-INPUT_PATH = Path("data/processed/daily_returns.csv")
+INPUT_PATH = DAILY_RETURNS
 
 
 def rolling_correlation():
@@ -14,7 +16,7 @@ def rolling_correlation():
         .corr(returns["AMD"])
     )
 
-    plt.figure(figsize=(14, 6))
+    fig = plt.figure(figsize=(14, 6))
 
     plt.plot(
         rolling_corr.index,
@@ -36,7 +38,7 @@ def rolling_correlation():
     plt.grid(True)
 
     plt.tight_layout()
-    plt.show()
+    save_figure(fig, "rolling_correlation_nvda_amd")
 
     print("\nAverage Rolling Correlation:")
     print(rolling_corr.mean())

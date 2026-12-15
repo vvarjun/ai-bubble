@@ -1,8 +1,10 @@
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from pathlib import Path
+from paths import DAILY_RETURNS, save_figure
 
-INPUT_PATH = Path("data/processed/daily_returns.csv")
+INPUT_PATH = DAILY_RETURNS
 
 
 def detect_contagion_events():
@@ -37,7 +39,7 @@ def detect_contagion_events():
     print("\nContagion Analysis:\n")
     print(contagion_df)
 
-    contagion_df.set_index("Date")[[
+    ax = contagion_df.set_index("Date")[[
         "NVDA", "AMD", "SMH", "SOXX", "QQQ"
     ]].plot(
         kind="bar",
@@ -48,7 +50,7 @@ def detect_contagion_events():
     plt.ylabel("Daily Return")
 
     plt.tight_layout()
-    plt.show()
+    save_figure(ax.get_figure(), "nvda_shock_contagion")
 
 
 if __name__ == "__main__":
